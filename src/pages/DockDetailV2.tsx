@@ -4,6 +4,8 @@ const ENGINE_LABELS: Record<string, string> = {
   PromoxSetup: 'Proxmox VE',
   OCInterface: 'OpenStack',
   LxContainer: 'LXC',
+  OpenQZ: 'OpenQZ',
+  MofangKVM: '魔方云主控',
 }
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import {

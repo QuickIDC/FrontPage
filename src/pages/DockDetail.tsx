@@ -4290,6 +4290,8 @@ const [operationTimeoutId, setOperationTimeoutId] = useState<ReturnType<typeof s
         PromoxSetup: 'Proxmox VE',
         OCInterface: 'OpenStack',
         LxContainer: 'LXC',
+        OpenQZ: 'OpenQZ',
+        MofangKVM: '魔方云主控',
     }
     const engineRaw = hostConfig?.server_type || vm.config?.virt_type || 'Hyper-V'
     const engineLabel = engineLabels[engineRaw] || engineRaw

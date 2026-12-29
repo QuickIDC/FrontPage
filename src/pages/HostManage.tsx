@@ -369,6 +369,8 @@ const HOST_TYPE_DEFAULTS: Record<string, Record<string, any>> = {
     SmolVM: {server_port: 22, server_user: 'root'},
     LxContainer: {server_port: 22, server_user: 'root'},
     OCInterface: {server_port: 22, server_user: 'root'},
+    OpenQZ: {server_port: 0, server_user: ''},
+    MofangKVM: {server_port: 0, server_user: ''},
 }
 
 /** 字段提示：base 为通用说明，byType 按当前选择的服务器类型覆盖 */
@@ -398,6 +400,8 @@ const FIELD_HINTS: Record<string, FieldHint> = {
             SmolVM: 'SSH 地址，形如 10.0.0.27',
             VirtualBoxs: '仅支持本机，可留空',
             MemuAndroid: '仅支持本机，可留空',
+            OpenQZ: 'OpenQZ 主控地址，如 panel.example.com:8080 或 https://panel.example.com（自动补 /index.php/api/cloud）',
+            MofangKVM: '魔方云主控后台 API 地址，含端口与后台管理员路径，如 https://1.2.3.4:8443/HS9eH2z0ot',
         },
     },
     server_user: {
@@ -410,13 +414,16 @@ const FIELD_HINTS: Record<string, FieldHint> = {
             QEMUServer: '宿主机 SSH 账号，通常为 root',
             LxContainer: '宿主机 SSH 账号，通常为 root',
             OCInterface: '宿主机 SSH 账号，通常为 root',
-            SmolVM: '宿主机 SSH 账号，通常为 root',
+            OpenQZ: '留空即可，OpenQZ 轻舟接口使用 apikey（填在服务器密码）鉴权',
+            MofangKVM: '魔方云后台 API 管理员账号',
         },
     },
     server_pass: {
         base: '账号对应的密码；PVE 建议使用专用 API 用户而不是 root',
         byType: {
             HyperVSetup: 'Windows 账号密码；agent 需以该身份运行才能执行 WinRM 操作',
+            OpenQZ: 'OpenQZ「站点设置 → 系统对接 · 小黑财务」生成的轻舟接口密钥（apikey）',
+            MofangKVM: '魔方云后台 API 管理员密码',
         },
     },
     filter_name: {base: '只纳管名称以该前缀开头的虚拟机，避免误管平台上的其它实例；末尾的 “-” 会自动补全，无需填写；留空表示纳管全部'},
@@ -431,6 +438,8 @@ const FIELD_HINTS: Record<string, FieldHint> = {
             LxContainer: 'SSH 端口，默认 22',
             OCInterface: 'SSH 端口，默认 22',
             SmolVM: 'SSH 端口，默认 22',
+            OpenQZ: '可选：地址中未写端口时使用；地址已含端口/域名时留空',
+            MofangKVM: '可选：地址中未写端口时使用；地址已含端口时留空',
         },
     },
     public_addr: {base: '本机公网 IP，多个用逗号分隔；反向代理中转与 VNC 对外地址留空时取这里的第一项'},
